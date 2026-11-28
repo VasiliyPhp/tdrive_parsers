@@ -23,7 +23,7 @@
 			
 			Parser::j('Начало занесения товаров', 0);
 			$data = unserialize(file_get_contents($this->cache_filename));
-			//Parser::j($data);
+			Parser::j($data);
 			$vendor = $data[0]['vendor'];
 			
 			$existed_products = $this->get_vendor_product($vendor);

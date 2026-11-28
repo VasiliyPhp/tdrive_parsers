@@ -81,12 +81,12 @@
 			$result = mysqli_query($this->db_connection, $query);
 			$rows = mysqli_fetch_all($result, MYSQLI_ASSOC);
 			foreach ($rows as $result) {
-				mysqli_query($this->db_connection, "INSERT INTO `oc_category_path` SET `category_id` = '" . (int)$cat_id . "', `path_id` = '" . (int)$result['path_id'] . "', `level` = '" . (int)$level . "'");
+				mysqli_query($this->db_connection, "INSERT IGNORE INTO `oc_category_path` SET `category_id` = '" . (int)$cat_id . "', `path_id` = '" . (int)$result['path_id'] . "', `level` = '" . (int)$level . "'");
 				
 				$level++;
 			}
 			
-			mysqli_query( $this->db_connection, "INSERT INTO `oc_category_path` SET `category_id` = '" . (int)$cat_id . "', `path_id` = '" . (int)$cat_id . "', `level` = '" . (int)$level . "'");
+			mysqli_query( $this->db_connection, "INSERT IGNORE INTO `oc_category_path` SET `category_id` = '" . (int)$cat_id . "', `path_id` = '" . (int)$cat_id . "', `level` = '" . (int)$level . "'");
 			
 			
 			if( $length > 1 ){

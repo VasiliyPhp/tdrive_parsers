@@ -23,7 +23,7 @@
 		
 		protected function init() {
 			
-			error_reporting(E_ALL & ~E_NOTICE);
+			error_reporting(E_ALL & ~E_NOTICE & ~E_DEPRECATED);
 			ini_set('display_errors', 1);
 			
 			set_time_limit(0);
@@ -55,7 +55,7 @@
 				$this->opencart_instance->get('config')->get('db_database')
 				);
 				
-				mysqli_set_charset($db_connection, 'utf-8');
+				mysqli_set_charset($db_connection, 'utf8');
 				
 				$this->Product = new Product(self::CACHE_FILE, $db_connection, $this->opencart_instance);
 				$this->Category = new Category(self::CACHE_FILE, $db_connection, $this->opencart_instance);
